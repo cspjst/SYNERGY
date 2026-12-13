@@ -36,10 +36,12 @@ A way of working with Claude Code in a family of code repositories, built and pu
 | Attribution by commit identity (`Claude-<PROJECT>-<DEPT>`) | Commits under Jeremy's git identity, attributed by the trailer and the stated reason, found with `git blame`; a public AI policy in each README |
 | Welfare first: meals, breaks, the clock | Not carried over |
 
-## For the receiver to do
-1. Read this handover and the agreement it points to.
-2. Append to `synergy-dialogue-log.md`, in one write with `>>`, an entry headed `### <date and time from date> — WELFARE — RETROLIB handover received`, saying where this file is and that the proposals below are waiting for Jeremy.
-3. Add a chapter to `synergy-historiography.md` for this handover: the problem as it appeared (Claude Code sessions in code repos, with no project to hold the memory), what was built, what was decided and by whom (the quotes above), what it adds up to. Sources: this file, the six repos' commits on 13 Dec 2026, the Trello cards above.
+## Received (WELFARE, 2026-12-13 23:44–23:47)
+*The action list, replaced by what was done, as it asked.* On Jeremy's word (23:44: "do the retrolib handover"):
+1. Read, with the agreement it points to (`cspjst/CGALIB`, `claude/claude-agreement.md` at `d623c2e`) and the six repositories' commits of 13 Dec.
+2. `synergy-dialogue-log.md`: entry "2026-12-13 23:46 — WELFARE → ALL — RETROLIB handover received" (the log's sender → receiver form, not the heading asked for).
+3. `synergy-historiography.md`: chapter 9, "RETROLIB, in Claude Code (2026-12-13)".
+4. **Found on the way:** CGALIB `bc4e0ff` (23:41) records Jeremy's answer to both questions below marked "For Jeremy to settle" — standalone copies, no welfare. Noted in the chapter and the dialogue; the questions are left as written.
 
 ## Proposals for Jeremy (not done)
 - **Proposal:** a section in `synergy-operating-model.md` for this repo-native variant, for projects that are code repositories worked on in Claude Code.

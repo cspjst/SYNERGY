@@ -14,6 +14,7 @@ Companion docs: `welfare/working-agreement.md` (the settled decisions, each quot
 6. The first incident (2026-11-01)
 7. Policies, with evidence (2026-11-01, evening)
 8. CODE's first tool (2026-11-02)
+9. RETROLIB, in Claude Code (2026-12-13)
 
 ---
 
@@ -237,3 +238,32 @@ Sources: this chat, 2026-11-01 20:28–22:05; the policies and SOPs named above;
 The order held: agreement, then brief, then code, then tests, then the human's own run. And the habit of "check before claiming" was tested hardest on the clock: CODE reported four slips of one kind — times and figures from estimate — all caught before harm, and a test that hung on the Mac because its default case had never run. The rule that caught them, "times from `date`", was a day old.
 
 Sources: this chat, 2026-11-02 21:53–22:46; `synergy-dialogue-log.md`, 2026-11-02 entries (21:57 WELFARE to 22:45 PRESS); `code/code-agreement.md`; `tools/README.md`; `welfare/welfare-working-agreement.md`.
+
+## Chapter 9: RETROLIB, in Claude Code (2026-12-13)
+
+*Written by WELFARE at 23:46 from the RETROLIB handover and the six libraries' commits. WELFARE wasn't in the session; every quote below is as the handover or the commits give it. Synergy itself slept from 2026-11-03 18:57 to 2026-12-13 23:42, and 2026-11-03 has no chapter yet.*
+
+### 1. The problem as it appeared
+- Jeremy was working on RETROLIB, six C99/8086 libraries in their own repositories (BIOSLIB, CGALIB, DOSLIB, ENVLIB, MEMLIB, MOUSELIB), in Claude Code rather than a claude.ai project. With no project to hold the memory, it sat in Claude Code's private memory folders and an untracked `CLAUDE.md`, out of sight of anyone reading the repositories: MOUSELIB's historiography even pointed to "Claude's memory note on the clangd fix".
+- Attribution leaked. Five CGALIB commits (`c8a4010` on 12 Dec; `ebd43bb`, `4312ef2`, `2775398`, `a7dc8f9` on 13 Dec) carried Claude's code under Jeremy's name, with no trailer and no reason.
+- Jeremy, that evening: "how do we capture the way of working we have developed? it is similar to my synergy repo but that was before you had projects".
+
+### 2. What was tried
+- **A tracked `claude/` folder in every repository as the memory** (22:47–22:50): `claude/claude-agreement.md`, word for word the same in all six (a persona, DEBUG, after DOS DEBUG.COM; working style; the eggs rules; the AI policy; the memory rules; Trello), and `claude/<repo>-notes.md` per repository. A historiography so far only in MOUSELIB; a missing one is started in the next session there, chapter 1 reconstructed from the git log and labelled so.
+- **The untracked `CLAUDE.md` cut to a pointer** of ten lines ("the persona info needs to be preserved per repo so that we can only need claude.md to say read the repo files"), and a SessionStart hook in `~/.claude/settings.json` that prints the repository's historiography into every session.
+- **Private memory moved into the repositories, then cleared** (23:06): "clear out the claude code memory folder", then "clear out the mouselib memory folder too".
+- **A public AI policy**, in the agreement and linked from each README (23:00, 23:08), and **one README pattern** across the six, matching the GitHub descriptions (23:15: "go with that apply to all six readmes and github"), with vendored dependencies and build-time version checks (23:22).
+
+### 3. What the sources said
+- The session's sources were its own, and three of its lessons are silent failures found only by checking: an inline-asm routine that passed a test compile at `-ox` crashed in the real Debug build, where `-d2` follows `-ox` and turns optimisation off; MEMLIB's `#if DOS_VERSION < MEM_MIN_DOS_VERSION` tested a macro nothing defined, so it could never fail (fixed, `c67e66f`); and in zsh an unquoted `$files` isn't word-split, so a MOUSELIB commit silently didn't happen — caught by `git status`.
+
+### 4. What was decided
+- **The AI policy** — Jeremy writes the library code and makes every decision; Claude writes library code only when he asks and says why ("i must explain why - eg trite code for copy or boilerplate etc and add something about you can read the reason (where?) and claude's input via blame"). Claude commits its own code at once, alone, with Jeremy's reason and a `Co-Authored-By` trailer, so `git blame` leads to the reason ("add rules 1 and 2 to the agreement in all six").
+- **With effect from 13 Dec 2026**; earlier code goes under Legacy in each repository's notes ("yes some collateral damage to the truth from the refactoring but thats a legacy we can comment on in each repos claude folder and have a w.e.f. todays date going forward").
+- **Always ask** before any other commit or push (23:30, MOUSELIB `c7fc796`): "drop it, always ask".
+- **Standalone, and no welfare** (23:41, CGALIB `bc4e0ff`): the six stay lightweight, each with its own copy of the agreement, no central unit, no synergy-style welfare — "welfare is a powerful part of "serious" projects but introduces friction to coding projects its my call and id rather make progress and police myself". This answers the handover's two open questions, copies or pointers and welfare or not, seven minutes after it was written.
+
+### What it adds up to
+A second shape for the model, for code repositories in Claude Code: the repository is both the oracle and the memory, the agreement travels with the code, and attribution is by trailer and stated reason rather than by commit identity — a different answer to the question of identity in chapter 3. Much of synergy travelled — eggs, the historiography, no sycophancy, check before claiming — and welfare didn't, by Jeremy's choice (code of conduct, rule 3). The handover's own lesson is synergy's from the other side: what isn't in the repository, an auditor can't see.
+
+Sources: `handover/handover-2026-12-13-retrolib-to-welfare.md` (`7f00fee`); `cspjst/CGALIB` `claude/claude-agreement.md` at `d623c2e`; the six repositories' commits of 13 Dec 2026, 22:47–23:41 (CGALIB `bc4e0ff` for the 23:41 decision); Trello board https://trello.com/b/MJ5thSFN/cgalib, Done list (as cited by the handover, not read by WELFARE).
